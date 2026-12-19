@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Για σένα</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Commissioner:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f9d3d6;--ink:#43161f;--red:#c4283f;--paper:#fffafa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Comfortaa,system-ui,sans-serif;line-height:1.15;margin:0 0 18px;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(26px,5vw,36px)}p{margin:0 0 14px}
+section{padding:clamp(44px,8vw,80px) max(20px,calc((100vw - 900px)/2))}
+button{font:600 18px/1.3 Commissioner,system-ui,sans-serif;color:var(--ink);cursor:pointer;min-height:52px;padding:12px 24px;border:2px solid var(--ink);border-radius:30px;background:var(--paper)}
+button:hover{background:#ffe9eb}button.main{background:var(--red);border-color:var(--red);color:#fff}button.main:hover{background:#a81f34}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.say{min-height:3.2em;margin:20px 0 0;font-size:21px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-bottom:0}
+.hero>div{padding-bottom:56px}.hero svg{width:100%;display:block}
+.white{background:var(--paper)}.row{display:flex;flex-wrap:wrap;gap:12px}
+.gift{background:#f3b5bc;text-align:center;overflow:hidden}
+#box{border:0;background:none;padding:0;width:min(300px,76vw);position:relative;z-index:1;border-radius:12px}#box svg{display:block;width:100%;overflow:visible}
+#lid{transition:transform .7s,opacity .7s}.open #lid{transform:translate(70px,-150px) rotate(28deg);opacity:0}.open #box{pointer-events:none}
+#pups{display:none;justify-content:center;margin-bottom:-104px}.open #pups{display:flex}
+#pups button{border:0;background:none;padding:0;width:min(210px,32vw);border-radius:20px;animation:pop .8s cubic-bezier(.2,1.5,.5,1) backwards}
+#pups button:nth-child(2){margin-inline:-14px;animation-delay:.15s}#pups button:nth-child(3){animation-delay:.3s}#pups svg{display:block;width:100%}
+@keyframes pop{from{transform:translateY(70%) scale(.3);opacity:0}}
+.heart{position:fixed;z-index:9;pointer-events:none;width:30px;fill:var(--red);animation:up 1.8s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-260px) rotate(var(--r));opacity:0}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-bottom:20px}.hero svg{width:62%;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style></head><body>
+
+<section class="hero">
+ <div>
+  <h1>Συγγνώμη, αγάπη μου</h1>
+  <p>Έκανα μια βλακεία και σε πλήγωσα.</p>
+  <p>Καταλαβαίνω ότι αυτό που έκανα έδειξε πως δεν νοιάζομαι. Όμως για σένα νοιάζομαι πάντα, κι έπρεπε να σου το είχα δείξει.</p>
+  <p>Λυπάμαι πραγματικά που σε έκανα να νιώσεις έτσι.</p>
+  <p><strong>Ο Δημήτρης σου</strong></p>
+ </div>
+ <div style="padding:0" id="sad"></div>
+</section>
+
+<section class="white">
+ <h2>Κάτι που θέλω να σου λέω κάθε μέρα</h2>
+ <button class="main" id="love">Πάτησέ με</button>
+ <p class="say" id="loveSay" aria-live="polite"></p>
+</section>
+
+<section>
+ <h2>Μ’ αγαπάς ακόμα;</h2>
+ <div class="row" id="answers"></div>
+ <p class="say" id="answerSay" aria-live="polite"></p>
+</section>
+
+<section class="gift" id="gift">
+ <h2>Έχω κι ένα δώρο για σένα</h2>
+ <p id="giftSay" aria-live="polite">Πάτησε το κουτί για να το ανοίξεις.</p>
+ <div id="pups"></div>
+ <button id="box" aria-label="Άνοιξε το δώρο"><svg viewBox="0 0 300 250" aria-hidden="true">
+  <rect x="30" y="90" width="240" height="155" rx="8" fill="#c4283f"/><path d="M200 90h62a8 8 0 0 1 8 8v139a8 8 0 0 1-8 8h-62z" fill="#a81f34"/><rect x="132" y="90" width="36" height="155" fill="#ffe3a8"/>
+  <g id="lid"><rect x="16" y="58" width="268" height="44" rx="8" fill="#d8394f"/><rect x="132" y="58" width="36" height="44" fill="#fff0cb"/>
+  <path d="M150 58C110 60 78 44 88 22s50-6 62 36zM150 58c40 2 72-14 62-36s-50-6-62 36z" fill="#ffe3a8" stroke="#e5b95f" stroke-width="3"/><circle cx="150" cy="54" r="13" fill="#e5b95f"/></g></svg></button>
+</section>
+
+<script>
+/* ΑΛΛΑΞΕ ΕΔΩ ΤΑ ΚΕΙΜΕΝΑ */
+const LOVE=['Σ’ αγαπώ.','Σ’ αγαπώ πολύ.','Σ’ αγαπώ ακόμα κι όταν τα κάνω θάλασσα.'];
+const ANSWERS=[
+ ['Ναι, σ’ αγαπώ','Κι εγώ σ’ αγαπώ, πάρα πολύ. Σ’ ευχαριστώ.',12],
+ ['Ναι, αλλά είμαι ακόμα θυμωμένη','Έχεις κάθε δίκιο. Όποτε θέλεις να μου μιλήσεις, θα σε ακούσω.',3],
+ ['Χρειάζομαι λίγο χρόνο','Πάρε όσο χρόνο χρειάζεσαι. Δεν σε πιέζω.',0]];
+const PUPS=['Η Μπουκλίτσα','Ο Φουντούκης','Η Σοκολάτα'];
+{
+const $=i=>document.getElementById(i);
+// Fluffy shape: a ring of small circles around a big one
+const puff=(x,y,r,c,n=11)=>{let o=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;for(let i=0;i<n;i++){const a=i*2*Math.PI/n;o+=`<circle cx="${(x+Math.cos(a)*r*.86).toFixed(1)}" cy="${(y+Math.sin(a)*r*.86).toFixed(1)}" r="${(r*.3).toFixed(1)}" fill="${c}"/>`}return o};
+const fluff=(x,y,r,[a,b])=>puff(x,y,r,b)+puff(x-r*.07,y-r*.09,r*.9,a);
+const poodle=(c,skin,bow,sad)=>`<svg viewBox="0 0 240 310" aria-hidden="true">
+ ${fluff(196,226,21,c)}<path d="M160 268q26-8 34-30" stroke="${c[1]}" stroke-width="10" fill="none"/>
+ <ellipse cx="120" cy="250" rx="54" ry="56" fill="${skin}"/>
+ ${fluff(72,284,22,c)}${fluff(168,284,22,c)}
+ <rect x="91" y="225" width="22" height="66" rx="10" fill="${skin}"/><rect x="127" y="225" width="22" height="66" rx="10" fill="${skin}"/>
+ ${fluff(120,212,46,c)}${fluff(101,282,17,c)}${fluff(139,282,17,c)}
+ <ellipse cx="101" cy="300" rx="15" ry="8" fill="${skin}"/><ellipse cx="139" cy="300" rx="15" ry="8" fill="${skin}"/>
+ ${fluff(56,134,27,c)}${fluff(184,134,27,c)}${fluff(52,162,22,c)}${fluff(188,162,22,c)}
+ <ellipse cx="120" cy="126" rx="50" ry="49" fill="${skin}"/>
+ ${fluff(120,62,46,c)}
+ <ellipse cx="120" cy="147" rx="25" ry="20" fill="#fff" opacity=".35"/>
+ <circle cx="98" cy="122" r="8.5" fill="#24130f"/><circle cx="142" cy="122" r="8.5" fill="#24130f"/><circle cx="101" cy="119" r="3" fill="#fff"/><circle cx="145" cy="119" r="3" fill="#fff"/>
+ ${sad?`<path d="M86 108l18-7M154 108l-18-7" stroke="#24130f" stroke-width="3.5" stroke-linecap="round"/><path d="M109 161q11-9 22 0" stroke="#24130f" stroke-width="3" fill="none" stroke-linecap="round"/>`
+ :`<path d="M112 157h16v9a8 8 0 0 1-16 0z" fill="#ee7d8c"/><path d="M104 153q8 9 16 0q8 9 16 0" stroke="#24130f" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+ <path d="M110 137h20q2 11-10 13q-12-2-10-13z" fill="#24130f"/>
+ <path d="M120 188l-24-13v26zM120 188l24-13v26z" fill="${bow}"/><circle cx="120" cy="188" r="7" fill="${bow}"/></svg>`;
+const hearts=(el,n)=>{const b=el.getBoundingClientRect();for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 22');h.setAttribute('class','heart');h.setAttribute('aria-hidden','true');h.innerHTML='<path d="M12 22C-8 9 4-5 12 4c8-9 20 5 0 18z"/>';
+ h.style.cssText=`left:${b.left+b.width*(.15+.7*Math.random())-15}px;top:${b.top}px;--x:${Math.random()*120-60}px;--r:${Math.random()*60-30}deg`;document.body.append(h);setTimeout(()=>h.remove(),1800)},i*80)};
+
+const cream=['#fffdf8','#eadfd2'],apricot=['#eeb27c','#d48f56'],brown=['#8a5642','#6b3d2d'];
+$('sad').innerHTML=poodle(cream,'#f3e6d8','#c4283f',true);
+let k=0;$('love').onclick=e=>{$('loveSay').textContent=LOVE[k++%LOVE.length];$('love').textContent='Σ’ αγαπώ';hearts(e.currentTarget,6)};
+for(const[q,a,n]of ANSWERS){const b=document.createElement('button');b.textContent=q;b.onclick=()=>{$('answerSay').textContent=a;hearts(b,n)};$('answers').append(b)}
+[[cream,'#f3e6d8','#c4283f'],[apricot,'#f3c799','#3f7fa6'],[brown,'#a87058','#f0b93a']].forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Χάιδεψε: '+PUPS[i]);b.innerHTML=poodle(...p);
+ b.onclick=()=>{$('giftSay').textContent=PUPS[i]+' σου στέλνει ένα φιλί. Γαβ!';hearts(b,4)};$('pups').append(b)});
+$('box').onclick=()=>{if($('gift').classList.contains('open'))return;$('gift').classList.add('open');$('giftSay').textContent='Τρία κανίς, μόνο για σένα. Πάτησέ τα για να τα χαϊδέψεις.';hearts($('box'),8)};
+}
+</script>
+</body></html>
